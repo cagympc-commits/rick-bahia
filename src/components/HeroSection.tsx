@@ -1,10 +1,15 @@
 import {useRef, useState} from 'react';
 import {BookOpen, Play} from 'lucide-react';
-import {BOOK_SPECS, MEDIA_ASSETS} from '../data/salesData';
+import {BOOK_SPECS, CHECKOUT_URL, MEDIA_ASSETS} from '../data/salesData';
+import {getCheckoutTarget} from '../utils/salesHelpers';
 
 export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
+
+  const checkoutTarget = getCheckoutTarget(
+    typeof window !== 'undefined' && window.self !== window.top
+  );
 
   const handleStartVideo = () => {
     setHasStarted(true);
@@ -70,7 +75,9 @@ export function HeroSection() {
 
         <div className="mt-6 flex flex-col items-center">
           <a
-            href="#oferta"
+            href={CHECKOUT_URL}
+            target={checkoutTarget}
+            rel="noopener noreferrer"
             className="inline-flex min-h-[54px] w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap bg-[#E5AF60] px-8 py-3.5 text-sm font-extrabold uppercase tracking-wide text-[#0A0A0D] transition-colors duration-150 hover:bg-[#CE9C59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F2EB] sm:w-auto sm:min-w-[340px]"
           >
             <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
